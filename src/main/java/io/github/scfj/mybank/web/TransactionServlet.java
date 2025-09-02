@@ -2,8 +2,6 @@ package io.github.scfj.mybank.web;
 
 import java.io.IOException;
 import java.time.ZonedDateTime;
-import java.util.Scanner;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -58,7 +56,7 @@ public class TransactionServlet extends HttpServlet {
         response.setStatus(HttpServletResponse.SC_NOT_FOUND);
     }
 
-    private <T> void respondWithJson(HttpServletResponse response, T object) throws IOException  {
+    private <T> void respondWithJson(HttpServletResponse response, T object) throws IOException {
         String json = objectMapper.writeValueAsString(object);
         response.setContentType("application/json; charset=UTF-8");
         response.getWriter().println(json);
